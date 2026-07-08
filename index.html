@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workshop: Kiếm Tiền Với AI — Gemini + Veo 3.1 | ThS Lan Phương</title>
+    <meta name="description" content="Workshop thực chiến: làm chủ Gemini 3.1 Pro + Veo 3.1 để tạo video, content và kiếm thêm thu nhập với AI. Tặng tài khoản Google AI Pro 18 tháng chính chủ.">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Workshop: Kiếm Tiền Với AI — Gemini + Veo 3.1">
+    <meta property="og:description" content="Sở hữu Google AI Pro 18 tháng + biết cách dùng AI kiếm tiền. Hướng dẫn trực tiếp bởi ThS Lan Phương.">
+    <meta property="og:image" content="https://landing-workshop-five.vercel.app/assets/cover.png">
+    <meta property="og:url" content="https://landing-workshop-five.vercel.app/">
+    <meta property="og:type" content="website">
+
+    <!-- Google Fonts: Be Vietnam Pro (hỗ trợ dấu tiếng Việt hoàn hảo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0A0A0F',
+                        surface: '#16131F',
+                        surface2: '#211B33',
+                        primary: '#8B5CF6',
+                        accent: '#06B6D4',
+                        gold: '#F59E0B',
+                        light: '#F5F3FF'
+                    },
+                    fontFamily: { sans: ['Be Vietnam Pro', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Be Vietnam Pro', sans-serif; background-color: #0A0A0F; color: #F5F3FF; }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #8B5CF6 0%, #06B6D4 100%);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .glow-card {
+            background: #16131F; border: 1px solid #2a2440; border-radius: 16px;
+            transition: all .3s ease;
+        }
+        .glow-card:hover { transform: translateY(-5px); border-color: #8B5CF6; box-shadow: 0 10px 40px rgba(139,92,246,.25); }
+
+        .countdown-box {
+            background: linear-gradient(135deg,#16131F 0%,#211B33 100%);
+            border: 2px solid #8B5CF6; border-radius: 12px; padding: 1rem 1.25rem; min-width: 90px; text-align:center;
+            box-shadow: 0 0 30px rgba(139,92,246,.2);
+        }
+        .countdown-number { font-size: 2.75rem; font-weight: 800; color:#06B6D4; line-height:1; display:block; }
+        .countdown-label { font-size:.75rem; font-weight:500; color:#A79FC7; text-transform:uppercase; margin-top:.4rem; }
+
+        .timeline-item { position:relative; padding-left:3rem; padding-bottom:2rem; }
+        .timeline-item::before { content:''; position:absolute; left:.9rem; top:2rem; bottom:0; width:2px; background:linear-gradient(180deg,#8B5CF6 0%,transparent 100%); }
+        .timeline-item:last-child::before { display:none; }
+        .timeline-dot { position:absolute; left:0; top:.4rem; width:2rem; height:2rem; background:#8B5CF6; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.8rem; color:#0A0A0F; border:3px solid #16131F; box-shadow:0 0 18px rgba(139,92,246,.5); }
+
+        .faq-answer { max-height:0; overflow:hidden; transition:max-height .3s ease, padding .3s ease; color:#C9C2E0; line-height:1.8; }
+        .faq-item.active .faq-answer { max-height:500px; padding-bottom:1.25rem; }
+        .faq-icon { transition:transform .3s ease; color:#8B5CF6; }
+        .faq-item.active .faq-icon { transform:rotate(45deg); }
+
+        @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(6,182,212,.7);} 50%{box-shadow:0 0 0 14px rgba(6,182,212,0);} }
+        .btn-pulse { animation: pulse 2s infinite; }
+        @keyframes blink { 0%,50%,100%{opacity:1;} 25%,75%{opacity:.6;} }
+        .blink { animation: blink 2s infinite; }
+        .badge-gold { background:linear-gradient(135deg,#F59E0B 0%,#EF4444 100%); }
+    </style>
+</head>
+<body class="bg-dark text-light">
+
+<!-- ============ NAVBAR ============ -->
+<nav class="sticky top-0 z-50 bg-dark/90 backdrop-blur border-b border-surface2">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+            <div class="text-xl font-800"><span class="gradient-text">AI Kiếm Tiền</span></div>
+            <div class="flex items-center space-x-6">
+                <a href="#learn" class="hidden md:inline-block text-light/80 hover:text-primary transition font-medium">Bạn học gì</a>
+                <a href="#agenda" class="hidden md:inline-block text-light/80 hover:text-primary transition font-medium">Chương trình</a>
+                <a href="#pricing" class="hidden md:inline-block text-light/80 hover:text-primary transition font-medium">Học phí</a>
+                <button type="button" class="js-book bg-accent hover:bg-cyan-500 text-dark font-bold px-6 py-2.5 rounded-full transition transform hover:scale-105 btn-pulse" data-tier="Tăng Tốc AI" data-amount="699000">Đăng Ký Ngay</button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="relative py-20 md:py-28 overflow-hidden">
+    <div class="absolute inset-0 opacity-20">
+        <div class="absolute top-10 left-10 w-72 h-72 bg-primary rounded-full filter blur-3xl"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-accent rounded-full filter blur-3xl"></div>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        <!-- ẢNH BÌA — dùng ảnh thiết kế của bạn: assets/cover.png -->
+        <div class="mb-10 rounded-2xl overflow-hidden border border-surface2 shadow-2xl max-w-4xl mx-auto">
+            <img src="assets/cover.png"
+                 alt="Workshop Kiếm Tiền Với AI — Gemini 3.1 Pro & Veo 3.1 — ThS Lan Phương"
+                 class="w-full h-auto block"
+                 onerror="this.onerror=null;this.src='https://via.placeholder.com/1671x943/0A0A0F/F59E0B?text=KIEM+TIEN+VOI+AI'">
+        </div>
+        <span class="inline-block badge-gold text-white px-5 py-2 rounded-full text-sm font-bold uppercase tracking-wide blink mb-6">🔴 Workshop mở màn — Ưu đãi khai giảng</span>
+
+        <h1 class="text-4xl md:text-6xl font-900 mb-6 leading-tight">
+            Biết Cách <span class="gradient-text">Kiếm Tiền Với AI</span><br class="hidden md:block"> Cùng Gemini + Veo 3.1
+        </h1>
+        <p class="text-lg md:text-2xl text-light/70 mb-4 max-w-3xl mx-auto">
+            Không chỉ <b>sở hữu</b> tài khoản Google AI Pro — bạn <b class="text-accent">biết cách</b> dùng AI làm video, content và tạo thêm nguồn thu nhập thật.
+        </p>
+
+        <!-- Thông tin workshop -->
+        <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-base my-8 text-light/80">
+            <span>📅 <b>Thứ 5, 09/07/2026</b></span>
+            <span class="text-light/30">|</span>
+            <span>⏰ <b>12:00 trưa</b></span>
+            <span class="text-light/30">|</span>
+            <span>📍 <b>Online qua Zoom</b></span>
+        </div>
+
+        <!-- Countdown -->
+        <div class="mb-10">
+            <h3 class="text-lg font-700 mb-5 text-primary">Ưu đãi khai giảng kết thúc sau:</h3>
+            <div class="flex justify-center items-center gap-3 md:gap-5 flex-wrap">
+                <div class="countdown-box"><span id="days" class="countdown-number">00</span><span class="countdown-label">Ngày</span></div>
+                <div class="countdown-box"><span id="hours" class="countdown-number">00</span><span class="countdown-label">Giờ</span></div>
+                <div class="countdown-box"><span id="minutes" class="countdown-number">00</span><span class="countdown-label">Phút</span></div>
+                <div class="countdown-box"><span id="seconds" class="countdown-number">00</span><span class="countdown-label">Giây</span></div>
+            </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button type="button" class="js-book bg-accent hover:bg-cyan-500 text-dark font-bold text-lg px-10 py-4 rounded-full transition transform hover:scale-105 btn-pulse shadow-2xl" data-tier="Tăng Tốc AI" data-amount="699000">Giữ Chỗ Ngay — Chỉ Từ 399K</button>
+            <a href="#learn" class="border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold text-lg px-10 py-4 rounded-full transition">Xem Bạn Học Gì</a>
+        </div>
+        <p class="mt-6 text-sm text-light/50">⭐⭐⭐⭐⭐ Tặng kèm <b class="text-gold">tài khoản Google AI Pro 18 tháng chính chủ</b> (trị giá 8.802.000đ)</p>
+    </div>
+</section>
+
+<!-- ============ PAIN ============ -->
+<section class="py-20 bg-surface">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14">
+            <h2 class="text-3xl md:text-5xl font-800 mb-4">Bạn Đang Gặp Những Vấn Đề Này?</h2>
+            <p class="text-lg text-light/60">Nếu gật đầu dù chỉ 1 điều — workshop này dành cho bạn.</p>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="glow-card p-6"><p class="text-3xl mb-3">🎬</p><p class="text-light/80">Muốn làm video bằng AI nhưng không biết bắt đầu từ đâu.</p></div>
+            <div class="glow-card p-6"><p class="text-3xl mb-3">💸</p><p class="text-light/80">Phí Google AI Pro quá đắt — 489.000đ/tháng.</p></div>
+            <div class="glow-card p-6"><p class="text-3xl mb-3">🤔</p><p class="text-light/80">Có công cụ AI nhưng chưa biết cách biến nó thành tiền.</p></div>
+            <div class="glow-card p-6"><p class="text-3xl mb-3">📱</p><p class="text-light/80">Muốn xây kênh TikTok/YouTube nhưng ngại lộ mặt, không biết dựng video.</p></div>
+            <div class="glow-card p-6"><p class="text-3xl mb-3">🌀</p><p class="text-light/80">Loay hoay với prompt, kết quả AI ra không dùng được.</p></div>
+            <div class="glow-card p-6"><p class="text-3xl mb-3">😔</p><p class="text-light/80">Thấy người khác kiếm tiền với AI mà mình vẫn đứng ngoài cuộc.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ WHAT YOU LEARN ============ -->
+<section id="learn" class="py-20 bg-dark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14">
+            <h2 class="text-3xl md:text-5xl font-800 mb-4">Bạn Sẽ <span class="gradient-text">Học Được Gì?</span></h2>
+            <p class="text-lg text-light/60 max-w-2xl mx-auto">Kỹ năng thực chiến — về nhà là làm được, làm được là ra tiền.</p>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="glow-card p-8"><div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-2xl mb-4">🧠</div><h3 class="text-xl font-700 mb-2 text-primary">Làm chủ Gemini 3.1 Pro</h3><p class="text-light/60">Công thức prompt chuẩn, Deep Research, tóm tắt tài liệu với NotebookLM.</p></div>
+            <div class="glow-card p-8"><div class="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center text-2xl mb-4">🎥</div><h3 class="text-xl font-700 mb-2 text-primary">Tạo video "bán được" bằng Veo 3.1</h3><p class="text-light/60">Video có audio, xuất 1080p/4K cho TikTok, Reels, quảng cáo sản phẩm.</p></div>
+            <div class="glow-card p-8"><div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-2xl mb-4">🖼️</div><h3 class="text-xl font-700 mb-2 text-primary">Hình ảnh thương mại</h3><p class="text-light/60">Tạo ảnh sản phẩm, thumbnail, ảnh quảng cáo với Imagen / Nano Banana.</p></div>
+            <div class="glow-card p-8"><div class="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center text-2xl mb-4">💰</div><h3 class="text-xl font-700 mb-2 text-primary">5 con đường kiếm tiền với AI</h3><p class="text-light/60">Dịch vụ video, kênh faceless, content service, bán sản phẩm số, affiliate.</p></div>
+            <div class="glow-card p-8"><div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-2xl mb-4">🤝</div><h3 class="text-xl font-700 mb-2 text-primary">Đóng gói & bán dịch vụ</h3><p class="text-light/60">Định giá, tìm 3 khách đầu tiên, quy trình nhận – làm – giao việc.</p></div>
+            <div class="glow-card p-8"><div class="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center text-2xl mb-4">🎁</div><h3 class="text-xl font-700 mb-2 text-primary">Bộ 100+ prompt & template</h3><p class="text-light/60">Kho prompt kiếm tiền + template Veo 3.1 áp dụng được ngay.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ AGENDA ============ -->
+<section id="agenda" class="py-20 bg-surface">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14">
+            <h2 class="text-3xl md:text-5xl font-800 mb-4">Chương Trình Workshop</h2>
+            <p class="text-lg text-light/60">Lộ trình từ zero đến làm được sản phẩm đầu tiên.</p>
+        </div>
+        <div>
+            <div class="timeline-item"><div class="timeline-dot">1</div><div class="glow-card p-6"><h3 class="text-xl font-700 text-primary mb-1">Khởi động & Kích hoạt Google AI Pro</h3><p class="text-light/60">Nhận & kích hoạt tài khoản 18 tháng chính chủ, tổng quan hệ sinh thái Google AI.</p></div></div>
+            <div class="timeline-item"><div class="timeline-dot">2</div><div class="glow-card p-6"><h3 class="text-xl font-700 text-primary mb-1">Làm chủ Gemini Pro</h3><p class="text-light/60">Prompt chuẩn, Deep Research, xử lý tài liệu — thực hành trực tiếp.</p></div></div>
+            <div class="timeline-item"><div class="timeline-dot">☕</div><div class="glow-card p-5 border-primary/40"><h3 class="text-lg font-700 text-gold">Giải lao & Hỏi đáp nhanh</h3></div></div>
+            <div class="timeline-item"><div class="timeline-dot">3</div><div class="glow-card p-6"><h3 class="text-xl font-700 text-primary mb-1">Veo 3.1 — Làm video kiếm tiền 🎯</h3><p class="text-light/60">Công thức prompt video, dựng clip TikTok/Reels, video quảng cáo sản phẩm.</p></div></div>
+            <div class="timeline-item"><div class="timeline-dot">4</div><div class="glow-card p-6"><h3 class="text-xl font-700 text-primary mb-1">5 con đường kiếm tiền với AI + Q&A</h3><p class="text-accent font-600">Chọn hướng đi phù hợp với bạn — hỏi đáp trực tiếp với mentor.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ SPEAKER ============ -->
+<section class="py-20 bg-dark">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl md:text-5xl font-800 mb-12">Người Hướng Dẫn</h2>
+        <img src="assets/lan-phuong.jpg" onerror="this.onerror=null;this.src='https://via.placeholder.com/180x180/16131F/8B5CF6?text=Lan+Phuong'" alt="ThS Lan Phương" class="w-44 h-44 rounded-full object-cover object-top mx-auto mb-6 border-4 border-primary" style="box-shadow:0 10px 40px rgba(139,92,246,.4)">
+        <h3 class="text-2xl font-800 mb-1">ThS Lan Phương</h3>
+        <p class="text-primary font-600 mb-4">Chuyên gia ứng dụng AI · Business Mentor</p>
+        <p class="text-light/70 max-w-2xl mx-auto text-lg leading-relaxed italic">"Tôi không dạy làm giàu nhanh. Tôi chia sẻ cách ứng dụng AI để tạo thêm nguồn thu nhập thật — bền vững và ai cũng làm được."</p>
+    </div>
+</section>
+
+<!-- ============ WHO SHOULD ATTEND ============ -->
+<section class="py-20 bg-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14"><h2 class="text-3xl md:text-5xl font-800 mb-4">Ai Nên Tham Dự?</h2></div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="glow-card p-6 text-center"><p class="text-4xl mb-3">🧑‍💻</p><h3 class="font-700 text-primary mb-2">Freelancer</h3><p class="text-light/60 text-sm">Muốn thêm dịch vụ AI để tăng thu nhập.</p></div>
+            <div class="glow-card p-6 text-center"><p class="text-4xl mb-3">🎨</p><h3 class="font-700 text-primary mb-2">Content Creator</h3><p class="text-light/60 text-sm">Làm video/hình nhanh hơn, đều hơn với AI.</p></div>
+            <div class="glow-card p-6 text-center"><p class="text-4xl mb-3">🛍️</p><h3 class="font-700 text-primary mb-2">Chủ shop / Bán hàng</h3><p class="text-light/60 text-sm">Tự làm video, ảnh quảng cáo sản phẩm.</p></div>
+            <div class="glow-card p-6 text-center"><p class="text-4xl mb-3">🌱</p><h3 class="font-700 text-primary mb-2">Người mới bắt đầu</h3><p class="text-light/60 text-sm">Chưa biết gì về AI vẫn theo được.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ VALUE STACK ============ -->
+<section class="py-20 bg-dark">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12"><h2 class="text-3xl md:text-5xl font-800 mb-4">Bạn Nhận Được Gì? <span class="gradient-text">(Gói Tăng Tốc)</span></h2></div>
+        <div class="glow-card p-8 space-y-4">
+            <div class="flex justify-between items-center border-b border-surface2 pb-3"><span class="text-light/90">✅ Google AI Pro <b>18 tháng chính chủ</b></span><span class="text-light/50 line-through">8.802.000đ</span></div>
+            <div class="flex justify-between items-center border-b border-surface2 pb-3"><span class="text-light/90">✅ Khóa "Gemini + Veo 3.1 kiếm tiền"</span><span class="text-light/50 line-through">1.500.000đ</span></div>
+            <div class="flex justify-between items-center border-b border-surface2 pb-3"><span class="text-light/90">✅ Bộ 100+ prompt kiếm tiền</span><span class="text-light/50 line-through">300.000đ</span></div>
+            <div class="flex justify-between items-center border-b border-surface2 pb-3"><span class="text-light/90">✅ Template làm video Veo 3.1</span><span class="text-light/50 line-through">400.000đ</span></div>
+            <div class="flex justify-between items-center border-b border-surface2 pb-3"><span class="text-light/90">✅ Community + Q&A với mentor</span><span class="text-light/50 line-through">500.000đ</span></div>
+            <div class="flex justify-between items-center pt-2"><span class="text-xl font-800">TỔNG GIÁ TRỊ</span><span class="text-xl font-800 text-light/70">11.502.000đ</span></div>
+            <div class="flex justify-between items-center bg-primary/10 -mx-8 px-8 py-4 mt-2"><span class="text-2xl font-900 text-accent">HỌC PHÍ CỦA BẠN</span><span class="text-3xl font-900 text-gold">699.000đ</span></div>
+            <p class="text-center text-accent font-700 pt-2">Bạn tiết kiệm hơn 10.800.000đ (~94%)</p>
+        </div>
+    </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="pricing" class="py-20 bg-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14">
+            <h2 class="text-3xl md:text-5xl font-800 mb-4">Chọn Gói Phù Hợp</h2>
+            <p class="text-lg text-light/60">Mọi gói đều tặng tài khoản Google AI Pro 18 tháng chính chủ.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8 items-start">
+            <!-- Cơ bản -->
+            <div class="glow-card p-8">
+                <h3 class="text-2xl font-800 mb-2">Cơ Bản</h3>
+                <p class="text-light/50 mb-4 text-sm">Chỉ cần tài khoản</p>
+                <p class="text-4xl font-900 mb-6 text-light">399.000<span class="text-lg text-light/50">đ</span></p>
+                <ul class="space-y-3 mb-8 text-light/80 text-sm">
+                    <li class="flex gap-2"><span class="text-accent">✓</span> Google AI Pro 18 tháng chính chủ</li>
+                    <li class="flex gap-2"><span class="text-accent">✓</span> Bảo hành trọn 18 tháng</li>
+                    <li class="flex gap-2"><span class="text-accent">✓</span> Kích hoạt trong 5 phút</li>
+                    <li class="flex gap-2 text-light/40"><span>✗</span> Không gồm đào tạo</li>
+                </ul>
+                <button type="button" class="js-book block w-full text-center bg-surface2 hover:bg-primary hover:text-white text-light font-bold py-3 rounded-full transition" data-tier="Cơ Bản" data-amount="399000">Chọn Gói Này</button>
+            </div>
+            <!-- Tăng tốc (popular) -->
+            <div class="glow-card p-8 relative border-2 border-accent md:scale-105" style="box-shadow:0 10px 50px rgba(6,182,212,.25)">
+                <span class="absolute -top-4 left-1/2 -translate-x-1/2 badge-gold text-white px-4 py-1 rounded-full text-xs font-bold uppercase whitespace-nowrap">⭐ Phổ biến nhất</span>
+                <h3 class="text-2xl font-800 mb-2 gradient-text">Tăng Tốc AI</h3>
+                <p class="text-light/50 mb-4 text-sm">Account + biết cách kiếm tiền</p>
+                <p class="text-4xl font-900 mb-6 text-gold">699.000<span class="text-lg text-light/50">đ</span></p>
+                <ul class="space-y-3 mb-8 text-light/80 text-sm">
+                    <li class="flex gap-2"><span class="text-accent">✓</span> <b>Tất cả</b> ở gói Cơ Bản</li>
+                    <li class="flex gap-2"><span class="text-accent">✓</span> Khóa "Gemini + Veo 3.1 kiếm tiền"</li>
+                    <li class="flex gap-2"><span class="text-accent">✓</span> Bộ 100+ prompt kiếm tiền</li>
+                    <li class="flex gap-2"><span class="text-accent">✓</span> Template làm video Veo 3.1</li>
+                    <li class="flex gap-2"><span class="text-accent">✓</span> Community + Q&A với mentor</li>
+                </ul>
+                <button type="button" class="js-book block w-full text-center bg-accent hover:bg-cyan-500 text-dark font-bold py-3 rounded-full transition btn-pulse" data-tier="Tăng Tốc AI" data-amount="699000">Chọn Gói Này</button>
+            </div>
+            <!-- Cao cấp -->
+            <div class="glow-card p-8">
+                <h3 class="text-2xl font-800 mb-2">Cao Cấp 1-1</h3>
+                <p class="text-light/50 mb-4 text-sm">Kèm riêng + combo công cụ</p>
+                <p class="text-4xl font-900 mb-6 text-light">1.699.000<span class="text-lg text-light/50">đ</span></p>
+                <ul class="space-y-3 mb-8 text-light/80 text-sm">
+                    <li class="flex gap-2"><span class="text-accent">✓</span> <b>Tất cả</b> ở gói Tăng Tốc</li>
+                    <li class="flex gap-2"><span class="text-accent">✓</span> 2 buổi kèm 1-1 với mentor</li>
+                    <li class="flex gap-2"><span class="text-accent">✓</span> Combo thêm 1 công cụ AI</li>
+                    <li class="flex gap-2"><span class="text-accent">✓</span> Ưu tiên hỗ trợ + review sản phẩm</li>
+                    <li class="flex gap-2"><span class="text-accent">✓</span> Cam kết kết quả</li>
+                </ul>
+                <button type="button" class="js-book block w-full text-center bg-surface2 hover:bg-primary hover:text-white text-light font-bold py-3 rounded-full transition" data-tier="Cao Cấp 1-1" data-amount="1699000">Chọn Gói Này</button>
+            </div>
+        </div>
+        <p class="text-center text-gold font-600 mt-8 blink">🔥 Gói Cao Cấp 1-1 giới hạn số suất mỗi tháng (thời gian kèm của mentor có hạn)</p>
+    </div>
+</section>
+
+<!-- ============ GUARANTEE ============ -->
+<section class="py-20 bg-dark">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12"><h2 class="text-3xl md:text-5xl font-800 mb-4">Cam Kết <span class="gradient-text">Không Rủi Ro</span></h2></div>
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="glow-card p-8 text-center"><p class="text-5xl mb-4">🛡️</p><h3 class="text-xl font-700 mb-3 text-primary">Bảo hành tài khoản 18 tháng</h3><p class="text-light/60">Lỗi từ phía Google → kích hoạt lại trong 24h, hoặc hoàn tiền phần chưa dùng.</p></div>
+            <div class="glow-card p-8 text-center"><p class="text-5xl mb-4">💯</p><h3 class="text-xl font-700 mb-3 text-primary">Hoàn tiền khóa học 7 ngày</h3><p class="text-light/60">Không hài lòng với phần đào tạo → hoàn 100% học phí khóa học, giữ nguyên tài khoản.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="py-20 bg-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14"><h2 class="text-3xl md:text-5xl font-800 mb-4">Học Viên Nói Gì</h2>
+        <p class="text-lg text-light/60">Kết quả thật từ những người đã học cùng ThS Lan Phương.</p></div>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="glow-card p-6">
+                <div class="text-gold text-xl mb-3">★★★★★</div>
+                <p class="text-light/80 italic mb-5">"Em mua tài khoản Veo 3.1 xây kênh Fanpage, 2 tháng có 3 video triệu view luôn chị!"</p>
+                <a href="assets/proof-fanpage.jpg" target="_blank" rel="noopener" class="block mb-4">
+                    <img src="assets/proof-fanpage.jpg" onerror="this.parentElement.style.display='none'" alt="Bằng chứng: kênh Fanpage AI triệu view" class="w-full h-56 object-cover object-top rounded-lg border border-surface2 hover:opacity-90 transition">
+                    <span class="block text-xs text-light/40 mt-1 text-center">📸 Ảnh thật — bấm để xem đầy đủ</span>
+                </a>
+                <span class="inline-block bg-primary/20 text-primary text-xs font-700 px-3 py-1 rounded-full mb-4">🚀 3 video triệu view / 2 tháng</span>
+                <div class="border-t border-surface2 pt-3"><p class="font-700">Phương Phúng Phính</p><p class="text-sm text-light/50">Chủ kênh Fanpage AI</p></div>
+            </div>
+            <div class="glow-card p-6">
+                <div class="text-gold text-xl mb-3">★★★★★</div>
+                <p class="text-light/80 italic mb-5">"Anh học nhiều nơi rồi, mà ngồi 1 buổi với cô Phương thấy sáng ra rất nhiều — hiểu vì sao xây kênh mãi không lên. Sau 1h học, anh làm video đăng YouTube được 129.000 lượt xem."</p>
+                <span class="inline-block bg-accent/20 text-accent text-xs font-700 px-3 py-1 rounded-full mb-4">📈 129.000 view sau 1h học</span>
+                <div class="border-t border-surface2 pt-3"><p class="font-700">Anh Sơn</p><p class="text-sm text-light/50">Học viên</p></div>
+            </div>
+            <div class="glow-card p-6">
+                <div class="text-gold text-xl mb-3">★★★★★</div>
+                <p class="text-light/80 italic mb-5">"Mình tham gia coaching 1-1 để xây dựng thương hiệu cá nhân — tạo ảnh poster, làm video AI... rất thực tế, áp dụng ngay được cho spa."</p>
+                <span class="inline-block bg-gold/20 text-gold text-xs font-700 px-3 py-1 rounded-full mb-4">💎 Coaching 1-1 · Thương hiệu cá nhân</span>
+                <div class="border-t border-surface2 pt-3"><p class="font-700">Chị Nguyên</p><p class="text-sm text-light/50">Chủ Spa</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="py-20 bg-dark">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12"><h2 class="text-3xl md:text-5xl font-800 mb-4">Câu Hỏi Thường Gặp</h2></div>
+        <div class="space-y-3">
+            <div class="faq-item glow-card px-6"><div class="faq-question cursor-pointer py-5 flex justify-between items-center font-600 text-lg">Tài khoản có phải chính chủ không?<span class="faq-icon text-2xl">+</span></div><div class="faq-answer">Có. Chúng tôi nâng cấp trực tiếp trên tài khoản Gmail của bạn — <b>không phải account cấp sẵn dùng chung</b>. Bạn toàn quyền sử dụng và bảo mật dữ liệu riêng.</div></div>
+            <div class="faq-item glow-card px-6"><div class="faq-question cursor-pointer py-5 flex justify-between items-center font-600 text-lg">Bảo hành như thế nào?<span class="faq-icon text-2xl">+</span></div><div class="faq-answer">Bảo hành trọn <b>18 tháng</b>. Nếu có lỗi từ phía Google, chúng tôi kích hoạt lại trong 24h hoặc hoàn tiền phần thời gian chưa sử dụng.</div></div>
+            <div class="faq-item glow-card px-6"><div class="faq-question cursor-pointer py-5 flex justify-between items-center font-600 text-lg">Tôi dùng được những tính năng gì?<span class="faq-icon text-2xl">+</span></div><div class="faq-answer">Bạn dùng <b>đầy đủ</b> Gemini 3.1 Pro (1M context), Veo 3.1 (làm video có audio 4K), Imagen, NotebookLM và các công cụ AI của Google. Dung lượng Google One theo gói.</div></div>
+            <div class="faq-item glow-card px-6"><div class="faq-question cursor-pointer py-5 flex justify-between items-center font-600 text-lg">Tôi chưa biết gì về AI, có theo được không?<span class="faq-icon text-2xl">+</span></div><div class="faq-answer">Hoàn toàn được. Workshop thiết kế cho <b>người mới bắt đầu</b> — đi từ căn bản, có prompt và template sẵn để bạn làm theo ngay.</div></div>
+            <div class="faq-item glow-card px-6"><div class="faq-question cursor-pointer py-5 flex justify-between items-center font-600 text-lg">Thanh toán như thế nào?<span class="faq-icon text-2xl">+</span></div><div class="faq-answer">Bấm "Đặt chỗ", chọn gói và quét mã <b>VietQR</b> (BIDV — Phan Thị Lan Phương) để chuyển khoản. Sau khi CK, chụp màn hình gửi Zalo <b>0866.831.499</b> để nhận tài khoản &amp; tài liệu.</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ REGISTER + SEPAY QR ============ -->
+<section id="register" class="py-20 bg-surface">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl md:text-5xl font-800 mb-4">Giữ Chỗ Ngay</h2>
+        <p class="text-lg text-light/60 mb-10">Số suất ưu đãi khai giảng có hạn. Quét mã để thanh toán tức thì.</p>
+
+        <div class="glow-card p-8">
+            <p class="text-5xl mb-4">🎟️</p>
+            <p class="text-light/80 mb-6">Nhấn nút bên dưới để chọn gói và nhận mã QR thanh toán VietQR.</p>
+            <button type="button" class="js-book w-full bg-accent hover:bg-cyan-500 text-dark font-bold text-lg px-8 py-4 rounded-full transition transform hover:scale-105 btn-pulse mb-4" data-tier="Tăng Tốc AI" data-amount="699000">🎟️ Đặt Chỗ &amp; Lấy Mã QR</button>
+            <a href="https://zalo.me/0866831499" target="_blank" rel="noopener" class="block text-light/70 hover:text-primary transition mb-1">💬 Hoặc nhận tư vấn qua Zalo</a>
+            <a href="tel:0866831499" class="block text-light/70 hover:text-primary transition">📞 Gọi: 0866.831.499</a>
+            <div class="mt-6 pt-6 border-t border-surface2">
+                <p class="text-sm text-light/50 mb-3">Hoặc quét Zalo kết bạn để được tư vấn:</p>
+                <img src="assets/zalo-qr.jpg" onerror="this.parentElement.style.display='none'" alt="Zalo Phan Thị Lan Phương" class="max-w-[240px] w-full h-auto mx-auto rounded-xl border border-surface2">
+            </div>
+        </div>
+        <p class="text-xs text-light/40 mt-6">Muốn gói Cơ Bản (399K) hoặc Cao Cấp 1-1 (1.699K)? Nhắn Zalo để nhận mã QR đúng gói.</p>
+    </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-dark border-t border-surface2 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto text-center">
+        <div class="text-2xl font-800 mb-3"><span class="gradient-text">AI Kiếm Tiền</span></div>
+        <p class="text-light/50 mb-2">Workshop ứng dụng AI · Hướng dẫn bởi ThS Lan Phương</p>
+        <p class="text-light/50 mb-6">📞 0866.831.499 · 💬 Zalo · ✉️ [email của bạn]</p>
+        <p class="text-sm text-light/30">© 2026 AI Kiếm Tiền. Phân phối bởi ThS Lan Phương.</p>
+    </div>
+</footer>
+
+<!-- ============ MODAL: QR ĐẶT CHỖ (chỉ hiện khi click) ============ -->
+<div id="bookModal" class="hidden fixed inset-0 z-[100] bg-black/70 backdrop-blur-sm items-center justify-center p-4">
+    <div class="bg-surface border border-primary/40 rounded-2xl max-w-md w-full p-6 relative" style="box-shadow:0 20px 60px rgba(139,92,246,.35)">
+        <button id="mClose" type="button" class="absolute top-3 right-4 text-light/60 hover:text-white text-3xl leading-none">&times;</button>
+        <h3 class="text-2xl font-800 mb-1 text-center">Hoàn Tất Đặt Chỗ</h3>
+        <p class="text-center text-light/60 text-sm mb-5">Chọn gói &amp; quét mã VietQR để thanh toán</p>
+
+        <div class="grid grid-cols-3 gap-2 mb-5">
+            <button type="button" class="tier-chip rounded-lg py-2 text-xs font-600 bg-surface2 hover:bg-primary/30 transition" data-tier="Cơ Bản" data-amount="399000">Cơ Bản<br>399K</button>
+            <button type="button" class="tier-chip rounded-lg py-2 text-xs font-600 bg-surface2 hover:bg-primary/30 transition" data-tier="Tăng Tốc AI" data-amount="699000">Tăng Tốc<br>699K</button>
+            <button type="button" class="tier-chip rounded-lg py-2 text-xs font-600 bg-surface2 hover:bg-primary/30 transition" data-tier="Cao Cấp 1-1" data-amount="1699000">Cao Cấp<br>1.699K</button>
+        </div>
+
+        <div class="bg-white p-3 rounded-xl w-fit mx-auto mb-4">
+            <img id="qrImg" src="" alt="VietQR" class="w-52 h-52 object-contain">
+        </div>
+        <div class="text-center space-y-1 mb-5">
+            <p class="text-light/80">Gói: <b id="mTier" class="text-primary"></b></p>
+            <p class="text-light/80">Số tiền: <b id="mAmount" class="text-gold"></b></p>
+            <p class="text-sm text-light/70">BIDV · <b>PHAN THI LAN PHUONG</b></p>
+            <p class="text-sm text-light/60">Nội dung CK: <span id="mDes" class="font-mono text-accent"></span></p>
+            <p class="text-xs text-light/40">Sau khi chuyển khoản, chụp màn hình gửi Zalo để nhận tài khoản.</p>
+        </div>
+        <a href="https://zalo.me/0866831499" target="_blank" rel="noopener" class="block text-center bg-accent hover:bg-cyan-500 text-dark font-bold py-3 rounded-full transition">💬 Đã CK — Nhắn Zalo Nhận Tài Khoản</a>
+    </div>
+</div>
+
+<script>
+    // ===== Countdown (đặt hạn ưu đãi khai giảng) =====
+    // ⬇️ THAY bằng ngày/giờ kết thúc ưu đãi thật (định dạng: 'YYYY-MM-DDTHH:MM:SS')
+    const DEADLINE = new Date('2026-07-09T12:00:00').getTime();
+    const cd = setInterval(() => {
+        const now = Date.now(), d = DEADLINE - now;
+        if (d < 0) { clearInterval(cd); document.querySelectorAll('.countdown-number').forEach(e => e.textContent = '00'); return; }
+        const day = Math.floor(d/86400000), hr = Math.floor(d%86400000/3600000), mi = Math.floor(d%3600000/60000), se = Math.floor(d%60000/1000);
+        document.getElementById('days').textContent = String(day).padStart(2,'0');
+        document.getElementById('hours').textContent = String(hr).padStart(2,'0');
+        document.getElementById('minutes').textContent = String(mi).padStart(2,'0');
+        document.getElementById('seconds').textContent = String(se).padStart(2,'0');
+    }, 1000);
+
+    // ===== FAQ accordion =====
+    document.querySelectorAll('.faq-question').forEach(q => {
+        q.addEventListener('click', () => {
+            const item = q.parentElement;
+            const wasActive = item.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(i => { i.classList.remove('active'); i.querySelector('.faq-icon').textContent = '+'; });
+            if (!wasActive) { item.classList.add('active'); q.querySelector('.faq-icon').textContent = '+'; }
+        });
+    });
+
+    // ===== QR đặt chỗ — CHỈ hiện khi khách click =====
+    // ⬇️ THAY bằng thông tin ngân hàng nhận tiền (từ SePay)
+    const BANK = 'BIDV';               // Ngân hàng nhận tiền
+    const ACC  = '96247XOZ7I';         // Số VA SePay (để SePay nhận diện & báo Telegram) — PHAN THI LAN PHUONG
+
+    const modal   = document.getElementById('bookModal');
+    const qrImg   = document.getElementById('qrImg');
+    const mTier   = document.getElementById('mTier');
+    const mAmount = document.getElementById('mAmount');
+    const mDes    = document.getElementById('mDes');
+
+    function setPackage(tier, amount) {
+        const des = 'WS' + (amount / 1000);           // nội dung CK, VD: WS699
+        mTier.textContent = tier;
+        mAmount.textContent = Number(amount).toLocaleString('vi-VN') + 'đ';
+        mDes.textContent = des;
+        qrImg.src = `https://qr.sepay.vn/img?bank=${BANK}&acc=${ACC}&amount=${amount}&des=${des}`;
+        document.querySelectorAll('.tier-chip').forEach(c => {
+            const on = c.dataset.amount === String(amount);
+            c.classList.toggle('ring-2', on);
+            c.classList.toggle('ring-accent', on);
+            c.classList.toggle('bg-primary/30', on);
+        });
+    }
+    function openModal(tier, amount) {
+        setPackage(tier, amount);
+        modal.classList.remove('hidden'); modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+        modal.classList.add('hidden'); modal.classList.remove('flex');
+        document.body.style.overflow = '';
+    }
+    document.querySelectorAll('.js-book').forEach(b => b.addEventListener('click', () => openModal(b.dataset.tier, b.dataset.amount)));
+    document.querySelectorAll('.tier-chip').forEach(c => c.addEventListener('click', () => setPackage(c.dataset.tier, c.dataset.amount)));
+    document.getElementById('mClose').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
